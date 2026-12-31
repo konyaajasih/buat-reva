@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Newyear YANK🩷</title>
+<meta name="claude:search" content="Kartu ucapan tahun baru interaktif berbahasa Indonesia untuk pacar. Ada halaman login, tebak-tebakan lucu, lalu surat cinta dengan kembang api.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe3ee;--card:#fff;--ink:#4a1231;--pink:#d92670;--line:#f5a9c8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#24071a;--card:#3a0f29;--ink:#ffe3ee;--pink:#ff6fab;--line:#7c2a56}}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.7 Nunito,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;text-align:center}
+main{position:relative;z-index:1;width:100%;max-width:420px;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:32px 24px}
+h1,.big{font-family:Chewy,cursive;font-weight:400;color:var(--pink);line-height:1.2}
+h1{font-size:2.1rem;margin-bottom:20px}
+.big{font-size:2.4rem;min-height:3em;display:flex;flex-direction:column;justify-content:center}
+label{display:block;text-align:left;font-weight:800;margin-top:12px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+button{font:800 1rem Nunito,sans-serif;background:var(--pink);color:var(--card);border:0;border-radius:99px;padding:13px 30px;margin-top:22px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#err{color:var(--pink);font-weight:800;min-height:1.7em;margin-top:8px}
+p+p{margin-top:16px}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<form id="login">
+<h1>Happy Newyear YANK🩷</h1>
+<label for="u">ID (nama kamu)</label>
+<input id="u" autocomplete="off" autocapitalize="off" placeholder="_____">
+<label for="p">Password (tanggal jadian kita?)</label>
+<input id="p" type="password" inputmode="numeric" placeholder="______">
+<div id="err" role="alert"></div>
+<button>Masuk</button>
+</form>
+<section id="joke" hidden>
+<div class="big" id="j" aria-live="polite"></div>
+<button id="next">Lanjut</button>
+</section>
+<section id="letter" hidden>
+<h1>BERCANDA YANK..</h1>
+<p>selamat tahun baru untuk my love my heart my bebi my cinta my detak jantung my penawar untuk lukaku my sayang my girl my girl my girl my trip my adventure</p>
+<p>i love you</p>
+<p>wishku semoga di tahun 2027 kita bisa lebih banyak ketemu ya yankQ semoga semua wishlist aku maupun kamu bisa sama-sama terwujud di tahun 2027.</p>
+<p class="big" style="font-size:1.5rem;margin-top:20px">NYURI PERMEN DI PENJARA<br>REANG DEMEN KARO SIRA</p>
+<p><b>FOREVER MUAH MUAH</b><br>- BINTANG 🩷</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const jokes=[["KAMU TAU APA?"],["APANTATTTT"],["HA???"],["HANYUTTT"],["A???"],["ANYINGGG"]];
+let i=0;
+$('login').onsubmit=e=>{
+  e.preventDefault();
+  if($('u').value.trim().toLowerCase()!=='reva') return $('err').textContent='ID-nya salah, coba nama kamu yank 🥺';
+  if($('p').value.replace(/\D/g,'')!=='010826') return $('err').textContent='Masa lupa tanggal jadian?? Coba lagi (6 angka)';
+  $('login').hidden=true;$('joke').hidden=false;$('j').textContent=jokes[0];
+};
+$('next').onclick=()=>{
+  if(++i<jokes.length){$('j').textContent=jokes[i];return}
+  $('joke').hidden=true;$('letter').hidden=false;scrollTo(0,0);fire();
+};
+function fire(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  let s=[],t=0;
+  (function loop(){
+    if(t%35==0&&t<600){const a=Math.random()*c.width,b=Math.random()*c.height*.7;
+      for(let k=0;k<28;k++){const r=k/28*6.283,v=1+Math.random()*2.5;s.push({x:a,y:b,dx:Math.cos(r)*v,dy:Math.sin(r)*v,l:70})}}
+    x.clearRect(0,0,c.width,c.height);x.font='14px sans-serif';
+    s=s.filter(q=>q.l-->0);
+    for(const q of s){q.x+=q.dx;q.y+=q.dy;q.dy+=.03;x.globalAlpha=q.l/70;x.fillText('🩷',q.x,q.y)}
+    if(++t<600||s.length)requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>
